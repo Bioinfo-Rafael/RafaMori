@@ -1,5 +1,13 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　生成物を基準としたTSの位置と力学的仕事
+
+[4分子の数値](data/systems.csv)から再計算したTSでのC20–N45距離とΔq、Δτ₄、ΔG‡の相関係数は順に+0.970、+0.983、−0.950であった。[54指標の相関](data/geometry54.csv)で順位と選択条件を照合した。要旨では相対誤差0.67%の対象をIRC区間の電子エネルギー上昇とした。RAFA15とMoriPFの仕事差1.137 kcal mol⁻¹を[活性化自由エネルギー差](data/barrier_vs_MoriPF.csv)3.980 kcal mol⁻¹で割った比は28.6%である。
+
+表の数値209か所、ローカルリンク36件、数式304か所を確認した。配布用ZIPを展開して再生成した図2枚とCSV 13件は配布元と一致した。yomiyasuで表現・書式、前稿との差分、資料と最終稿を照合した。硬化の検査は参考2件、勢いの検査は候補なし。見直し候補は4件から5件になった。追加の読点は、全原子の仕事と比較区間を区切るために残した。
+
+yomiyasu-check: executed via=verify run=20261220T082222Z-86959a0e attempt=2 final=sha256:bf9af375ca7f mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=11 replay=skipped
+
 ## 2026年12月20日　力定数と構造指標の選択
 
 著者の修正を含む原稿を基に2.3節と表2、Methods 4.3、付録A.4を修正した。[54指標と5項目の相関](data/geometry54.csv)の270組を確認し、5項目すべてで $r^2\geq 0.90$ となる6指標を確認した。[4分子の値](data/systems.csv)から $k_q$ と5項目の相関を再計算し、[相関行列](data/pearson.csv)と照合した。
