@@ -241,6 +241,15 @@ def main():
     xy["min_r2"] = xy.pow(2).min(axis=1)
     assert len(g)==54 and set(xy.index[xy.min_r2>=.90])==set(GEOM)
     save(xy.sort_values("min_r2",ascending=False), "geometry54.csv")
+    # Compare every geometry with stiffness separately from the five-outcome screen.
+    stiff = t[g].apply(lambda x: v[NUM + ["kq"]].corrwith(x)).T
+    stiff["min_r2_phi"] = stiff[NUM].pow(2).min(axis=1)
+    stiff["rank_phi"] = stiff.min_r2_phi.rank(ascending=False, method="min")
+    stiff["min_r2_phi_q"] = stiff[NUM + ["kq"]].pow(2).min(axis=1)
+    stiff["in_fig2"] = stiff.index.isin(GEOM)
+    assert (stiff.min_r2_phi >= .90).sum() == 14
+    assert (stiff.loc[GEOM, "min_r2_phi"] >= .90).all()
+    save(stiff.sort_values("rank_phi").rename_axis("descriptor"), "geometry54_stiffness.csv")
     all_k = read("20261218_rigidity/k.csv")
     local = all_k.loc[all_k.center,SYS].drop("20-45").T.join(k[["kq","ktau4"]])
     assert local.shape == (4,16) and (local > 0).all().all()

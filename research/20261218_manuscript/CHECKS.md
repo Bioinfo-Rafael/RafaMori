@@ -1,5 +1,13 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　力定数とTS構造の相関
+
+[54指標と力定数4種の相関](data/geometry54_stiffness.csv)を4分子で再集計した。ねじれ力定数3種すべてで決定係数0.90以上の14指標に、図2Aの6指標すべてが含まれる。6指標を選んだ条件はMethods 4.5と付録A.3に示した。2.3bでは力定数とTS構造、2.4では同じ構造指標とTS位置および仕事の相関を述べた。
+
+表の数値209か所、リンク41件、数式310か所を確認。ZIPから再生成したCSV 16件と図2枚は配布元と一致した。yomiyasuで表現・書式、差分、資料、最終稿を照合した。硬化と勢いの検査は候補なし。前稿と最終稿の各5件は見出し2件、序論と2.1の読点3件で、いずれも指定箇所以外のため維持した。
+
+yomiyasu-check: executed via=verify run=20261220T101958Z-ad33624a attempt=2 final=sha256:96fa21aa37b9 mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=11 replay=skipped
+
 ## 2026年12月20日　IRCの電子エネルギーと対称性の低下
 
 - [表4の再計算](data/symmetry_work.csv)では各分子のC20とN45の仕事をIRC区間の電子エネルギー上昇で割り、50.17〜51.99%を得た。RAFA15とMoriPFの差同士の比は51.8%。活性化自由エネルギー差に対する比は付録Bに残した。
