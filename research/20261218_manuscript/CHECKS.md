@@ -1,5 +1,13 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　考察の短縮
+
+[軌道別の電子共有](data/orbitals.csv)で反応物とTSを比べた。面外成分は4分子で増加し、面内成分との和はMoriPFとRAFA16で増加、RAFA14とRAFA15で減少した。TSでの和はC20–O22の電子共有の平均0.083%で、[力定数](data/systems.csv)との相関係数はねじれ3種で+0.984〜+0.999、四面体化で−0.939であった。3.1の計算結果はこの区別を保って1段落にまとめ、3.2は定性的な議論に絞った。
+
+表9件の数値209か所、リンク41件、数式302か所を確認した。ZIPから再生成したCSV 16件と図2枚は元のファイルと一致した。yomiyasuの見直し候補は前稿と最終稿で各5件。指定範囲外の見出し2件と読点3件は維持した。
+
+yomiyasu-check: executed via=verify run=20261220T103332Z-f7e2eb08 attempt=2 final=sha256:2fe6bf201add mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=11 replay=skipped
+
 ## 2026年12月20日　表1の比較条件と考察の構成
 
 表1の「Fの位置」は、[各分子の置換位置](data/systems.csv)から求めた追加の2か所と照合した。上段は[各分子の安定構造の比較](data/optimized_5F_minus_3F.csv)、下段は[置換した2原子以外を動かさずに比べた12通りの結果](data/fixed_R_5F_minus_3F.csv)から数値を確認した。考察を軌道の混合とTSの硬さ、フッ素の誘起効果と他の離脱基への応用の2節に分けた。
