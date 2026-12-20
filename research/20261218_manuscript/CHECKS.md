@@ -1,5 +1,15 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　力定数と構造指標の選択
+
+著者の修正を含む原稿を基に2.3節と表2、Methods 4.3、付録A.4を修正した。[54指標と5項目の相関](data/geometry54.csv)の270組を確認し、5項目すべてで $r^2\geq 0.90$ となる6指標を確認した。[4分子の値](data/systems.csv)から $k_q$ と5項目の相関を再計算し、[相関行列](data/pearson.csv)と照合した。
+
+表の数値209か所、ローカルリンク36件、数式296か所を確認した。ZIPから再生成したCSV 13件とPNG 2枚は配布元とバイト単位で一致した。yomiyasuで表現・書式、著者修正版との差分、資料、最終稿を照合した。硬化と勢いの検査は候補なし。原文と最終稿の見直し候補は各4件で、見出し2件と確定した序論の読点2件を維持した。
+
+yomiyasu-check: executed via=verify run=20261220T081532Z-95e634e1 attempt=2 final=sha256:71c68d220759 mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=7 replay=skipped
+
+## 2026年12月19日　前稿の確認
+
 [改訂稿](RafaMori.md)では、フッ素置換による四面体化に対するTSの軟化、早期化、カルボニル付加の促進を表題と要旨の主題とした。確定したIntroductionと引用文献は前稿と全文一致した。化学の追加文献調査と新たな電子状態計算は行っていない。保存済みの密度行列、ヘッセ行列、IRCに沿った計算値を再解析した。
 
 ## 結論を左右する数値とその範囲
