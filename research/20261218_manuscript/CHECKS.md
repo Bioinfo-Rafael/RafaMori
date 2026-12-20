@@ -1,5 +1,13 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　表1の三次元構造と置換基の区別、本文の表の整理
+
+表1の三次元構造は置換部位以外の原子座標が両分子で共通かどうかで区別した。2〜6位のHとFの並びを[各分子の置換位置](data/systems.csv)に照合した。旧表2、3を削除し、IRCの仕事を示す旧表4は数値を変えずに表2とした。本文と付録の参照先を確認した。
+
+表7件の数値157か所、リンク41件、数式289か所を確認した。ZIPから再生成したCSV 16件と図2枚は元のファイルと一致した。yomiyasuの見直し候補は前稿と最終稿で各5件。見出し2件と読点3件は指定範囲外のため維持した。
+
+yomiyasu-check: executed via=verify run=20261220T104243Z-7b99aeaa attempt=2 final=sha256:4d3051bd56ec mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=20 replay=skipped
+
 ## 2026年12月20日　考察の短縮
 
 [軌道別の電子共有](data/orbitals.csv)で反応物とTSを比べた。面外成分は4分子で増加し、面内成分との和はMoriPFとRAFA16で増加、RAFA14とRAFA15で減少した。TSでの和はC20–O22の電子共有の平均0.083%で、[力定数](data/systems.csv)との相関係数はねじれ3種で+0.984〜+0.999、四面体化で−0.939であった。3.1の計算結果はこの区別を保って1段落にまとめ、3.2は定性的な議論に絞った。
