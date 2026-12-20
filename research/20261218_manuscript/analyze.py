@@ -142,6 +142,41 @@ def electronic(v):
     save(r.sort_values("rank_phi"), "orbitals78.csv")
 
 
+def symmetry_and_work(profiles, v):
+    """Compare the same approach interval on all four paths and check F populations."""
+    out = pd.DataFrame(index=v.index)
+    for system in SYS:
+        p = profiles.loc[(profiles.system == system) & (profiles.s <= 0)].sort_values("s")
+        cn = p.CN_A.to_numpy()
+        assert (np.diff(cn) < 0).all() and cn[0] >= 2.55 and cn[-1] <= 2.05
+        angle_deficit = 360 - p.theta_13_20_21 - p.theta_13_20_22 - p.theta_21_20_22
+        for x in [2.55, 2.05]:
+            out.loc[system, f"pyramidalization_deg_at_{x}"] = np.interp(
+                x, cn[::-1], angle_deficit.to_numpy()[::-1])
+    out["W_CN_2.55_to_2.05"] = v.W_common
+    out["W_CN_over_Eirc_pct"] = 100*v.W_CN_atomic/v.Eirc
+    out["W_CN_minus_MoriPF"] = v.W_CN_atomic-v.W_CN_atomic.loc["MoriPF"]
+    out["Eirc_minus_MoriPF"] = v.Eirc-v.Eirc.loc["MoriPF"]
+    out["diff_pct"] = 100*out.W_CN_minus_MoriPF/out.Eirc_minus_MoriPF.replace(0,np.nan)
+    save(out, "symmetry_work.csv")
+
+    src = pd.read_csv(OLD / "20261112_fluoroorganic_mechanisms/IAO_F_sites.csv")
+    f = src.loc[src.role.isin(["reactant","ts"])].copy()
+    assert len(f)==28 and f.groupby("role").size().eq(14).all()
+    for (system,state), group in f.groupby(["system","role"]):
+        with np.load(SRC / "20261215_J_balance/matrix" / f"{system}_{state}.npz") as m:
+            xyz, z, ids, dm = m["xyz"], m["Z"], m["ids"], m["d"]
+        ring = xyz[22:28]
+        n = np.linalg.svd(ring-ring.mean(axis=0), full_matrices=False)[2][-1]
+        assert set(group.canonical_F)==set(np.flatnonzero(z==9)+1)
+        for row in group.itertuples():
+            atom = ids==row.canonical_F
+            p = dm[np.ix_(atom,atom)][2:,2:]
+            np.testing.assert_allclose(n @ p @ n, row.normal_p_e, rtol=0, atol=1e-6)
+    fields = ["normal_p_e","CF_sigma_F_pct","F_normal_LP_F_pct","F_normal_LP_aryl_C_pct"]
+    save(f.set_index(["system","role","canonical_F"])[fields], "fluorine.csv")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     v = read("20261217_J_orbitals/targets.csv").loc[SYS]
@@ -172,6 +207,7 @@ def main():
     v["closure_pct"] = 100*v.W_all/v.Eirc
     v["W_common"] = read("20261215_O22_path/work.csv").query("start==2.55 and end==2.05").W
     assert v.W_common.notna().all()
+    symmetry_and_work(profiles, v)
     budget = v[["start_minus_separated","W_CN_atomic","W_other","G_minus_E"]].copy()
     budget.insert(3, "Eirc_minus_W", -v.work_error)
     np.testing.assert_allclose(budget.sum(axis=1), v.G, atol=1e-10)

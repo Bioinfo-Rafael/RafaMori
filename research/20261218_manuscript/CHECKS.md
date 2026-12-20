@@ -1,5 +1,14 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　IRCの電子エネルギーと対称性の低下
+
+- [表4の再計算](data/symmetry_work.csv)では各分子のC20とN45の仕事をIRC区間の電子エネルギー上昇で割り、50.17〜51.99%を得た。RAFA15とMoriPFの差同士の比は51.8%。活性化自由エネルギー差に対する比は付録Bに残した。
+- C20–N45距離が2.55 Åから2.05 Åになる区間で、3つの結合角の和が360°から外れる大きさは0.35〜0.56°から6.70〜7.69°へと増加した。区間の仕事はこの変形と同時に生じる全寄与を含み、軌道混合のみのエネルギーは未分離。
+- [既存のIAO・IBO解析](../../analysis4_force/research/20261112_fluoroorganic_mechanisms/IAO_F_sites.csv)を再利用し、反応物とTSの計28件で[フッ素の面外2p軌道の占有数](data/fluorine.csv)を保存済み密度行列に照合した。占有軌道のエネルギー差に基づく解釈は仮説とした。
+- 表9件の数値209か所、リンク40件、数式308か所を確認。ZIPから再生成したCSV 15件と図2枚は元のファイルと一致した。yomiyasuの表現・書式、前稿との差分、資料、最終稿の照合を実施した。硬化と勢いの検査は候補なし。見直し候補は前稿と最終稿で各5件。見出し2件、序論の読点2件と全原子の仕事を示す読点1件を維持した。
+
+yomiyasu-check: executed via=verify run=20261220T083247Z-8920e0aa attempt=2 final=sha256:d0bd0977315c mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=23 replay=skipped
+
 ## 2026年12月20日　生成物を基準としたTSの位置と力学的仕事
 
 [4分子の数値](data/systems.csv)から再計算したTSでのC20–N45距離とΔq、Δτ₄、ΔG‡の相関係数は順に+0.970、+0.983、−0.950であった。[54指標の相関](data/geometry54.csv)で順位と選択条件を照合した。要旨では相対誤差0.67%の対象をIRC区間の電子エネルギー上昇とした。RAFA15とMoriPFの仕事差1.137 kcal mol⁻¹を[活性化自由エネルギー差](data/barrier_vs_MoriPF.csv)3.980 kcal mol⁻¹で割った比は28.6%である。
