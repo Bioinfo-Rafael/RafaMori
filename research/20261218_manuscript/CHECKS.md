@@ -1,5 +1,13 @@
 # RafaMori 論文の校正・検証記録
 
+## 2026年12月20日　表1の比較条件と考察の構成
+
+表1の「Fの位置」は、[各分子の置換位置](data/systems.csv)から求めた追加の2か所と照合した。上段は[各分子の安定構造の比較](data/optimized_5F_minus_3F.csv)、下段は[置換した2原子以外を動かさずに比べた12通りの結果](data/fixed_R_5F_minus_3F.csv)から数値を確認した。考察を軌道の混合とTSの硬さ、フッ素の誘起効果と他の離脱基への応用の2節に分けた。
+
+表9件の数値209か所、リンク41件、数式315か所を確認した。ZIPの展開後に再生成したCSV 16件と図2枚は元のファイルと一致した。yomiyasuで表現・書式、差分、資料、最終稿を照合した。硬化と勢いの検査は候補なし。前稿と最終稿の各5件は見出し2件、序論と2.1の読点3件で、指定箇所以外のため維持した。
+
+yomiyasu-check: executed via=verify run=20261220T102810Z-fd0c2ba7 attempt=2 final=sha256:02ff44083d0b mode=rewrite doc_type=paper reader=expert checks=lint,diff,materials meaning_risk=12 replay=skipped
+
 ## 2026年12月20日　力定数とTS構造の相関
 
 [54指標と力定数4種の相関](data/geometry54_stiffness.csv)を4分子で再集計した。ねじれ力定数3種すべてで決定係数0.90以上の14指標に、図2Aの6指標すべてが含まれる。6指標を選んだ条件はMethods 4.5と付録A.3に示した。2.3bでは力定数とTS構造、2.4では同じ構造指標とTS位置および仕事の相関を述べた。
